@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Army Vet Care - By Amol Patil</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: linear-gradient(135deg, #0a3d62, #3c6382); color: #fff; }
+    header { background: #1e3799; padding: 15px; text-align: center; font-size: 22px; font-weight: bold; }
+    nav { display: flex; flex-wrap: wrap; justify-content: space-around; background: #0c2461; padding: 10px; }
+    nav button {
+        background: #60a3bc; border: none; color: #fff;
+        padding: 10px 15px; border-radius: 8px; margin: 5px;
+        font-size: 14px; cursor: pointer; transition: 0.3s;
+    }
+    nav button:hover { background: #82ccdd; color: #000; }
+    section { padding: 15px; display: none; }
+    section.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    input[type="text"] {
+        width: 90%; padding: 10px; border-radius: 8px; border: none;
+        margin: 10px auto; display: block; font-size: 16px;
+    }
+    .disease, .medicine, .info-box {
+        background: rgba(255,255,255,0.1);
+        padding: 12px; border-radius: 10px; margin: 8px 0;
+    }
+    h2 { text-align: center; margin: 10px 0; color: #f8c291; }
+</style>
+</head>
+<body>
+
+<header>🐴 Army Vet Care App 🐶<br>Created by Amol Patil</header>
+
+<nav>
+  <button onclick="showSection('home')">🏠 Home</button>
+  <button onclick="showSection('horse')">🐎 Horse Diseases</button>
+  <button onclick="showSection('dog')">🐕 Dog Diseases</button>
+  <button onclick="showSection('medicines')">💊 Medicines</button>
+  <button onclick="showSection('schedule')">📅 Vaccination</button>
+  <button onclick="showSection('anatomy')">🫀 Anatomy</button>
+  <button onclick="showSection('parameters')">📋 Normal Values</button>
+  <button onclick="showSection('abbrev')">🔤 Abbreviations</button>
+</nav>
+
+<section id="home" class="active">
+  <h2>Welcome to Army Vet Care App</h2>
+  <p style="text-align:center;">🇮🇳 This App is specially designed for Army Animal Health Unit.<br>
+  इसमें आपको Horse और Dog की सारी जानकारी मिलेगी जैसे — बीमारियाँ, इलाज, डोज़, टीकाकरण, फिजियोलॉजी, और बहुत कुछ।</p>
+</section><section id="horse">
+  <h2>🐎 Horse Diseases (घोड़े की बीमारियाँ)</h2>
+  <input type="text" id="searchHorse" placeholder="Search Disease / बीमारी खोजें..." onkeyup="searchDisease('horse')">
+
+  <div class="disease">
+    <h3>1. Colic (पेट दर्द)</h3>
+    <p><b>Symptoms:</b> बार-बार लोटना, पेट देखना, पसीना आना।</p>
+    <p><b>Treatment:</b> Flunixin Meglumine 1.1 mg/kg IV, Liquid Paraffin 100–200 ml orally.</p>
+    <p><b>Prevention:</b> साफ पानी, ज्यादा अनाज न खिलाना, नियमित व्यायाम।</p>
+  </div>
+
+  <div class="disease">
+    <h3>2. Laminitis (खुर में सूजन)</h3>
+    <p><b>Symptoms:</b> पैर रखकर चलने में कठिनाई, दर्द।</p>
+    <p><b>Treatment:</b> Phenylbutazone 4.4 mg/kg IV, ठंडे पानी से पैर धोएं।</p>
+    <p><b>Prevention:</b> अत्यधिक अनाज न खिलाएं, नियमित exercise।</p>
+  </div>
+
+  <div class="disease">
+    <h3>3. Tetanus (धनुषटंकार)</h3>
+    <p><b>Symptoms:</b> मांसपेशियाँ कठोर, मुंह नहीं खुलना।</p>
+    <p><b>Treatment:</b> Tetanus antitoxin 10,000 IU IM, Penicillin 20,000 IU/kg IM.</p>
+    <p><b>Prevention:</b> समय पर टीकाकरण।</p>
+  </div>
+
+  <div class="disease">
+    <h3>4. Strangles (गले की सूजन)</h3>
+    <p><b>Symptoms:</b> नाक से स्राव, गले के पास गांठ।</p>
+    <p><b>Treatment:</b> Penicillin 10 mg/kg IM, गर्म सेक।</p>
+    <p><b>Prevention:</b> संक्रमित घोड़े को अलग रखें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>5. Glanders (संक्रामक नासिक रोग)</h3>
+    <p><b>Symptoms:</b> नाक से गाढ़ा मवाद, फोड़े।</p>
+    <p><b>Treatment:</b> कोई प्रभावी इलाज नहीं, संक्रमित जानवर को अलग करें।</p>
+    <p><b>Prevention:</b> संक्रमित पशु को क्वारंटीन करें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>6. Equine Influenza</h3>
+    <p><b>Symptoms:</b> खांसी, बुखार, नाक से स्राव।</p>
+    <p><b>Treatment:</b> Rest, Antipyretic (Paracetamol 10 mg/kg), Antibiotic अगर secondary infection हो।</p>
+    <p><b>Prevention:</b> टीकाकरण हर 6 माह।</p>
+  </div>
+
+  <div class="disease">
+    <h3>7. Equine Herpes Virus (Rhinopneumonitis)</h3>
+    <p><b>Symptoms:</b> बुखार, खांसी, गर्भपात।</p>
+    <p><b>Treatment:</b> Supportive, Antibiotics for secondary infection.</p>
+    <p><b>Prevention:</b> वैक्सीन हर 6 माह।</p>
+  </div>
+
+  <div class="disease">
+    <h3>8. Rabies (रेबीज)</h3>
+    <p><b>Symptoms:</b> आक्रामक व्यवहार, पानी से डर।</p>
+    <p><b>Treatment:</b> कोई इलाज नहीं। तुरंत रिपोर्ट करें।</p>
+    <p><b>Prevention:</b> वार्षिक टीकाकरण।</p>
+  </div>
+
+  <div class="disease">
+    <h3>9. Equine Encephalitis</h3>
+    <p><b>Symptoms:</b> सिर झुकाना, कमजोरी, बेहोशी।</p>
+    <p><b>Treatment:</b> Supportive therapy, Fluids, Vitamin B Complex.</p>
+    <p><b>Prevention:</b> वैक्सीन अनिवार्य।</p>
+  </div>
+
+  <div class="disease">
+    <h3>10. Mange (खुजली)</h3>
+    <p><b>Symptoms:</b> बाल झड़ना, खुजली, स्किन मोटी।</p>
+    <p><b>Treatment:</b> Ivermectin 0.2 mg/kg SC, Lime sulphur dip.</p>
+    <p><b>Prevention:</b> स्वच्छता, नियमित deworming।</p>
+  </div>
+
+  <div class="disease">
+    <h3>11. Ringworm</h3>
+    <p><b>Symptoms:</b> गोल धब्बे, खुजली।</p>
+    <p><b>Treatment:</b> Ketoconazole cream, Griseofulvin 10 mg/kg orally.</p>
+    <p><b>Prevention:</b> संक्रमित ब्रश या उपकरण साझा न करें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>12. Worm Infestation</h3>
+    <p><b>Symptoms:</b> वजन कम, बाल बेजान।</p>
+    <p><b>Treatment:</b> Albendazole 7.5 mg/kg orally.</p>
+    <p><b>Prevention:</b> Deworming हर 3 माह।</p>
+  </div>
+
+  <div class="disease">
+    <h3>13. Diarrhea (दस्त)</h3>
+    <p><b>Symptoms:</b> पानी जैसा मल।</p>
+    <p><b>Treatment:</b> ORS, Sulfadimidine 25 mg/kg, Electrolyte solution।</p>
+    <p><b>Prevention:</b> साफ पानी, गंदा चारा न दें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>14. Eye Infection</h3>
+    <p><b>Symptoms:</b> आँख से पानी, लालपन।</p>
+    <p><b>Treatment:</b> Ciprofloxacin eye drop, Clean with saline.</p>
+    <p><b>Prevention:</b> धूल से बचाएं।</p>
+  </div>
+
+  <div class="disease">
+    <h3>15. Wound Infection</h3>
+    <p><b>Symptoms:</b> सूजन, मवाद, बुखार।</p>
+    <p><b>Treatment:</b> Clean wound, Apply Betadine, Give Ceftriaxone 10 mg/kg IM.</p>
+    <p><b>Prevention:</b> घाव को खुला न छोड़ें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>16. Pneumonia</h3>
+    <p><b>Symptoms:</b> खांसी, सांस फूलना।</p>
+    <p><b>Treatment:</b> Enrofloxacin 5 mg/kg IM, Steam inhalation।</p>
+    <p><b>Prevention:</b> ठंडी हवा से बचाएं।</p>
+  </div>
+
+  <div class="disease">
+    <h3>17. Ulcer (अल्सर)</h3>
+    <p><b>Symptoms:</b> खाना छोड़ना, वजन घटना।</p>
+    <p><b>Treatment:</b> Omeprazole 4 mg/kg orally, Antacid syrup।</p>
+    <p><b>Prevention:</b> खाली पेट लंबे समय तक न रखें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>18. Heat Stroke</h3>
+    <p><b>Symptoms:</b> तेज सांस, शरीर गर्म।</p>
+    <p><b>Treatment:</b> ठंडे पानी से सेंक, IV Fluids, Antipyretic।</p>
+    <p><b>Prevention:</b> धूप में लंबा समय न रखें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>19. Anaemia</h3>
+    <p><b>Symptoms:</b> कमजोरी, मसूड़े सफेद।</p>
+    <p><b>Treatment:</b> Iron dextran 10 mg/kg IM, Vitamin B12।</p>
+    <p><b>Prevention:</b> पोषणयुक्त आहार।</p>
+  </div>
+
+  <div class="disease">
+    <h3>20. Foot Rot</h3>
+    <p><b>Symptoms:</b> खुर से बदबू, सूजन।</p>
+    <p><b>Treatment:</b> Potassium permanganate foot bath, Oxytetracycline spray।</p>
+    <p><b>Prevention:</b> नमी से बचाएं।</p>
+  </div><div class="disease">
+    <h3>21. Mouth Ulcer (मुख के छाले)</h3>
+    <p><b>Symptoms:</b> मुंह से लार आना, खाना छोड़ना।</p>
+    <p><b>Treatment:</b> Boroglycerine paint, Multivitamin syrup।</p>
+    <p><b>Prevention:</b> खुरदरा या गंदा चारा न दें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>22. Skin Allergy</h3>
+    <p><b>Symptoms:</b> खुजली, लाल धब्बे।</p>
+    <p><b>Treatment:</b> Antihistamine (Cetirizine 10 mg), Aloe vera lotion।</p>
+    <p><b>Prevention:</b> साफ बिछावन, नियमित स्नान।</p>
+  </div>
+
+  <div class="disease">
+    <h3>23. Constipation (कब्ज)</h3>
+    <p><b>Symptoms:</b> मल त्याग में कठिनाई।</p>
+    <p><b>Treatment:</b> Liquid paraffin 200 ml orally, Green fodder।</p>
+    <p><b>Prevention:</b> पर्याप्त पानी, रेशेदार भोजन।</p>
+  </div>
+
+  <div class="disease">
+    <h3>24. Arthritis (जोड़ों में दर्द)</h3>
+    <p><b>Symptoms:</b> चलने में कठिनाई, सूजन।</p>
+    <p><b>Treatment:</b> Phenylbutazone 4.4 mg/kg, Physiotherapy।</p>
+    <p><b>Prevention:</b> नियमित व्यायाम, पोषक आहार।</p>
+  </div>
+
+  <div class="disease">
+    <h3>25. Eye Cataract (आँखों का मोतियाबिंद)</h3>
+    <p><b>Symptoms:</b> आंखों में धुंधलापन।</p>
+    <p><b>Treatment:</b> Surgery, Vitamin A supplement।</p>
+    <p><b>Prevention:</b> Balanced diet, infection से बचाव।</p>
+  </div>
+
+</section>
+
+<!-- 🐶 DOG DISEASES START -->
+<section id="dog">
+  <h2>🐶 Dog Diseases (कुत्तों की बीमारियाँ)</h2>
+  <input type="text" id="searchDog" placeholder="Search Disease / बीमारी खोजें..." onkeyup="searchDisease('dog')">
+
+  <div class="disease">
+    <h3>1. Canine Distemper</h3>
+    <p><b>Symptoms:</b> बुखार, खांसी, नाक से स्राव, दौरे।</p>
+    <p><b>Treatment:</b> Supportive therapy, Antibiotic for secondary infection।</p>
+    <p><b>Prevention:</b> Puppy vaccination (6 weeks से शुरू)।</p>
+  </div>
+
+  <div class="disease">
+    <h3>2. Parvovirus</h3>
+    <p><b>Symptoms:</b> उल्टी, खून वाला दस्त, निर्जलीकरण।</p>
+    <p><b>Treatment:</b> IV Fluids, Ceftriaxone 10 mg/kg IM, Ondansetron।</p>
+    <p><b>Prevention:</b> Vaccination at 6–8 weeks।</p>
+  </div>
+
+  <div class="disease">
+    <h3>3. Rabies (रेबीज)</h3>
+    <p><b>Symptoms:</b> आक्रामक व्यवहार, पानी से डर।</p>
+    <p><b>Treatment:</b> कोई इलाज नहीं, क्वारंटीन करें।</p>
+    <p><b>Prevention:</b> वार्षिक वैक्सीन अनिवार्य।</p>
+  </div>
+
+  <div class="disease">
+    <h3>4. Kennel Cough</h3>
+    <p><b>Symptoms:</b> सूखी खांसी, छींक, कमजोरी।</p>
+    <p><b>Treatment:</b> Doxycycline 10 mg/kg orally 7 दिन।</p>
+    <p><b>Prevention:</b> भीड़भाड़ से दूर रखें, टीकाकरण।</p>
+  </div>
+
+  <div class="disease">
+    <h3>5. Mange (खुजली)</h3>
+    <p><b>Symptoms:</b> बाल झड़ना, खुजली, लाल धब्बे।</p>
+    <p><b>Treatment:</b> Ivermectin 0.2 mg/kg SC, Lime sulphur bath।</p>
+    <p><b>Prevention:</b> साफ-सफाई और नियमित स्नान।</p>
+  </div>
+
+  <div class="disease">
+    <h3>6. Tick Fever (Babesiosis)</h3>
+    <p><b>Symptoms:</b> बुखार, सुस्ती, पीलिया।</p>
+    <p><b>Treatment:</b> Imidocarb dipropionate 6 mg/kg IM, Doxycycline 10 mg/kg।</p>
+    <p><b>Prevention:</b> Tick control sprays और collars।</p>
+  </div>
+
+  <div class="disease">
+    <h3>7. Worm Infestation</h3>
+    <p><b>Symptoms:</b> पेट फूलना, भूख कम।</p>
+    <p><b>Treatment:</b> Albendazole 10 mg/kg orally, Deworm every 3 months।</p>
+    <p><b>Prevention:</b> साफ पानी और आहार।</p>
+  </div>
+
+  <div class="disease">
+    <h3>8. Pyometra (मादा कुत्तों में गर्भाशय संक्रमण)</h3>
+    <p><b>Symptoms:</b> बुखार, योनि से मवाद, भूख नहीं।</p>
+    <p><b>Treatment:</b> Surgery (OHE), Antibiotic Ceftriaxone 25 mg/kg।</p>
+    <p><b>Prevention:</b> Early spaying।</p>
+  </div>
+
+  <div class="disease">
+    <h3>9. Ear Infection (कान का संक्रमण)</h3>
+    <p><b>Symptoms:</b> कान खुजाना, सिर हिलाना।</p>
+    <p><b>Treatment:</b> Ciprofloxacin ear drops, Clean with ear cleaner।</p>
+    <p><b>Prevention:</b> कान सूखे रखें।</p>
+  </div>
+
+  <div class="disease">
+    <h3>10. Dermatitis (त्वचा की सूजन)</h3>
+    <p><b>Symptoms:</b> खुजली, बाल झड़ना।</p>
+    <p><b>Treatment:</b> Antihistamine (Cetirizine), Ointment Betnovate।</p>
+    <p><b>Prevention:</b> साफ bedding, balanced diet।</p>
+  </div><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetCare - Army Veterinary App</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#f0f9f0;color:#222;}
+  header{
+    background:#006400;color:#fff;text-align:center;padding:15px 10px;
+    font-size:22px;font-weight:600;letter-spacing:1px;
+  }
+  nav{
+    display:flex;justify-content:space-around;
+    background:#0b8a42;color:#fff;padding:10px 0;position:sticky;top:0;z-index:100;
+  }
+  nav button{
+    background:none;border:none;color:#fff;font-size:16px;
+    font-weight:500;cursor:pointer;
+  }
+  section{padding:15px;}
+  .card{
+    background:#fff;margin:10px 0;padding:15px;border-radius:12px;
+    box-shadow:0 3px 6px rgba(0,0,0,0.1);
+  }
+  .card h3{color:#0a6b3e;margin-bottom:5px;}
+  .card p{font-size:14px;color:#444;}
+  .footer{
+    background:#006400;color:#fff;text-align:center;padding:10px;
+    position:fixed;bottom:0;width:100%;
+  }
+</style>
+</head>
+<body>
+
+<header>🐾 VetCare - Army Veterinary App</header>
+
+<nav>
+  <button onclick="showSection('home')">🏠 Home</button>
+  <button onclick="showSection('medicine')">💊 Medicine</button>
+  <button onclick="showSection('animal')">🐴 Animal</button>
+  <button onclick="showSection('report')">📋 Reports</button>
+  <button onclick="showSection('settings')">⚙️ Settings</button>
+</nav>
+
+<!-- 🏠 HOME SECTION -->
+<section id="home">
+  <div class="card">
+    <h3>Welcome to VetCare</h3>
+    <p>Army Veterinary App for Horses, Mules, Dogs & Camels. Track health, medicine, diet, and reports easily.</p>
+  </div>
+
+  <div class="card">
+    <h3>Quick Overview</h3>
+    <ul>
+      <li>🐴 Horses: 12 checked, 3 due</li>
+      <li>🐕 Dogs: 8 checked, 2 due</li>
+      <li>🐫 Camels: 4 checked</li>
+      <li>🐎 Mules: 5 checked</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Today’s Schedule</h3>
+    <p>➡️ Vaccination Camp - 10:00 AM <br>
+       ➡️ Deworming Session - 1:00 PM <br>
+       ➡️ Evening Health Review - 5:00 PM</p>
+  </div>
+
+  <div class="card">
+    <h3>Alerts</h3>
+    <p>⚠️ Mule #12 – TPR Slightly High<br>
+       ⚠️ Dog #8 – Medicine Refill Required</p>
+  </div>
+</section>
+
+<!-- Other sections will appear here -->
+<section id="medicine" style="display:none;"></section>
+<section id="animal" style="display:none;"></section>
+<section id="report" style="display:none;"></section>
+<section id="settings" style="display:none;"></section>
+
+<div class="footer">© 2025 VetCare | Army Veterinary Department</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll("section").forEach(sec=>sec.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+</script>
+
+</body>
+</html><!-- 💊 MEDICINE SECTION -->
+<section id="medicine" style="display:none;">
+  <div class="card">
+    <h3>All TPR Normal Records</h3>
+    <p>TPR = Temperature, Pulse, Respiration</p>
+    <ul>
+      <li>🐴 Horse #1 – TPR Normal (100°F / Pulse 38 / Resp 12)</li>
+      <li>🐕 Dog #5 – TPR Normal (101°F / Pulse 90 / Resp 20)</li>
+      <li>🐫 Camel #2 – TPR Normal (99°F / Pulse 45 / Resp 14)</li>
+      <li>🐎 Mule #3 – TPR Normal (100°F / Pulse 40 / Resp 13)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Common Medicines</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <tr style="background:#0a6b3e;color:#fff;">
+        <th style="padding:8px;">Medicine</th>
+        <th>Dose</th>
+        <th>For</th>
+      </tr>
+      <tr><td>Paracetamol</td><td>10 ml / day</td><td>Fever / Pain Relief</td></tr>
+      <tr><td>Ivermectin</td><td>2 ml / 50 kg body wt</td><td>Deworming</td></tr>
+      <tr><td>Meloxicam</td><td>1.5 ml IM / day</td><td>Anti-Inflammatory</td></tr>
+      <tr><td>Amoxicillin</td><td>5 ml / 12 hr</td><td>Bacterial Infection</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Species-wise Treatment Summary</h3>
+    <p><b>🐴 Horse:</b> Regular deworming & hoof care every month.</p>
+    <p><b>🐎 Mule:</b> Joint pain common – give Meloxicam as prescribed.</p>
+    <p><b>🐕 Dog:</b> Vaccination against rabies every year – avoid overheat.</p>
+    <p><b>🐫 Camel:</b> Eye infection occasional – use ciprofloxacin drops.</p>
+  </div>
+
+  <div class="card">
+    <h3>Add New Medicine Entry</h3>
+    <form id="addMedicineForm">
+      <label>Animal Type:</label><br>
+      <select id="animalType" style="width:100%;padding:8px;margin:6px 0;">
+        <option>Horse</option><option>Mule</option><option>Dog</option><option>Camel</option>
+      </select><br>
+      <label>Medicine Name:</label><br>
+      <input type="text" id="medName" style="width:100%;padding:8px;margin:6px 0;"><br>
+      <label>Dose Details:</label><br>
+      <input type="text" id="medDose" style="width:100%;padding:8px;margin:6px 0;"><br>
+      <button type="button" onclick="saveMedicine()" style="background:#0a6b3e;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">💾 Save Medicine</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Saved Medicines</h3>
+    <ul id="medicineList"></ul>
+  </div>
+</section>
+
+<script>
+let medList = [];
+function saveMedicine(){
+  const type=document.getElementById("animalType").value;
+  const name=document.getElementById("medName").value;
+  const dose=document.getElementById("medDose").value;
+  if(!name||!dose){alert("Please fill all fields!");return;}
+  const item=`${type}: ${name} – ${dose}`;
+  medList.push(item);
+  document.getElementById("medicineList").innerHTML =
+      medList.map(m=>`<li>💊 ${m}</li>`).join("");
+  document.getElementById("addMedicineForm").reset();
+}
+</script><!-- 🐾 ANIMAL REGISTRATION & HEALTH RECORD -->
+<section id="animal" style="display:none;">
+  <div class="card">
+    <h3>Animal Registration / पशु पंजीकरण</h3>
+    <form id="animalForm">
+      <label>Animal Type / पशु का प्रकार:</label><br>
+      <select id="aType" style="width:100%;padding:8px;margin:6px 0;">
+        <option>Horse</option>
+        <option>Dog</option>
+        <option>Mule</option>
+        <option>Camel</option>
+      </select><br>
+
+      <label>Animal Name / नाम:</label><br>
+      <input type="text" id="aName" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Age / आयु (Years):</label><br>
+      <input type="number" id="aAge" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Weight / वजन (kg):</label><br>
+      <input type="number" id="aWeight" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Breed / नस्ल:</label><br>
+      <input type="text" id="aBreed" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <button type="button" onclick="saveAnimal()" style="background:#0a6b3e;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">💾 Register</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Registered Animals / पंजीकृत पशु</h3>
+    <ul id="animalList"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Health Record / स्वास्थ्य रिकॉर्ड</h3>
+    <form id="healthForm">
+      <label>Select Animal:</label><br>
+      <select id="healthAnimal" style="width:100%;padding:8px;margin:6px 0;"></select><br>
+
+      <label>Temperature (°F):</label><br>
+      <input type="number" id="temp" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Pulse Rate:</label><br>
+      <input type="number" id="pulse" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Respiration Rate:</label><br>
+      <input type="number" id="resp" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Remarks / टिप्पणी:</label><br>
+      <textarea id="remarks" style="width:100%;padding:8px;margin:6px 0;"></textarea><br>
+
+      <button type="button" onclick="saveHealth()" style="background:#0a6b3e;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">💊 Save Health Record</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Health Records / स्वास्थ्य विवरण</h3>
+    <ul id="healthList"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Daily Observation / दैनिक निरीक्षण</h3>
+    <form id="dailyForm">
+      <label>Animal Name:</label><br>
+      <input type="text" id="obsName" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Feed Intake / आहार मात्रा:</label><br>
+      <input type="text" id="feed" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Behavior / व्यवहार:</label><br>
+      <input type="text" id="behavior" style="width:100%;padding:8px;margin:6px 0;"><br>
+
+      <label>Any Issue / कोई समस्या:</label><br>
+      <textarea id="issue" style="width:100%;padding:8px;margin:6px 0;"></textarea><br>
+
+      <button type="button" onclick="saveObservation()" style="background:#0a6b3e;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">🗒 Save Observation</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Daily Records</h3>
+    <ul id="obsList"></ul>
+  </div>
+</section>
+
+<script>
+let animals = [];
+function saveAnimal(){
+  const type=document.getElementById("aType").value;
+  const name=document.getElementById("aName").value;
+  const age=document.getElementById("aAge").value;
+  const weight=document.getElementById("aWeight").value;
+  const breed=document.getElementById("aBreed").value;
+  if(!name){alert("Please enter name!");return;}
+  const entry=`${type}: ${name}, Age: ${age}, Wt: ${weight}kg, Breed: ${breed}`;
+  animals.push(name);
+  document.getElementById("animalList").innerHTML += `<li>🐾 ${entry}</li>`;
+  document.getElementById("healthAnimal").innerHTML += `<option>${name}</option>`;
+  document.getElementById("animalForm").reset();
+}
+
+let healthRecords = [];
+function saveHealth(){
+  const name=document.getElementById("healthAnimal").value;
+  const temp=document.getElementById("temp").value;
+  const pulse=document.getElementById("pulse").value;
+  const resp=document.getElementById("resp").value;
+  const remarks=document.getElementById("remarks").value;
+  const rec=`${name} – Temp:${temp}°F Pulse:${pulse} Resp:${resp} (${remarks})`;
+  healthRecords.push(rec);
+  document.getElementById("healthList").innerHTML = 
+      healthRecords.map(r=>`<li>💉 ${r}</li>`).join("");
+  document.getElementById("healthForm").reset();
+}
+
+let observations = [];
+function saveObservation(){
+  const name=document.getElementById("obsName").value;
+  const feed=document.getElementById("feed").value;
+  const behavior=document.getElementById("behavior").value;
+  const issue=document.getElementById("issue").value;
+  const obs=`${name} – Feed:${feed}, Behavior:${behavior}, Issue:${issue}`;
+  observations.push(obs);
+  document.getElementById("obsList").innerHTML =
+      observations.map(o=>`<li>📋 ${o}</li>`).join("");
+  document.getElementById("dailyForm").reset();
+}
+</script><!-- 💉 VACCINATION & DEWORMING -->
+<section id="vaccine" style="display:none;">
+  <div class="card">
+    <h3>Vaccination Schedule / टीकाकरण अनुसूची</h3>
+    <table border="1" width="100%" style="border-collapse:collapse;text-align:left;">
+      <tr><th>Species</th><th>Vaccine</th><th>Age/Interval</th></tr>
+      <tr><td>Dog</td><td>Rabies</td><td>3 months then yearly</td></tr>
+      <tr><td>Dog</td><td>DHPPiL</td><td>6,10,14 weeks then yearly</td></tr>
+      <tr><td>Dog</td><td>Corona / Parvo</td><td>6–8 weeks then yearly</td></tr>
+      <tr><td>Horse</td><td>Tetanus Toxoid</td><td>At 6 months then every 6 months</td></tr>
+      <tr><td>Horse</td><td>Influenza</td><td>Every 6 months</td></tr>
+      <tr><td>Horse</td><td>Rabies</td><td>Once a year</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Deworming Schedule / कृमिनाशक अनुसूची</h3>
+    <table border="1" width="100%" style="border-collapse:collapse;text-align:left;">
+      <tr><th>Species</th><th>Drug</th><th>Frequency</th></tr>
+      <tr><td>Dog</td><td>Albendazole / Fenbendazole</td><td>Every 3 months</td></tr>
+      <tr><td>Horse</td><td>Ivermectin / Moxidectin</td><td>Every 2 months</td></tr>
+      <tr><td>Horse</td><td>Praziquantel (for tape worms)</td><td>Every 6 months</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Vaccination Reminder / टीका रिमाइंडर</h3>
+    <form id="reminderForm">
+      <label>Animal Name:</label><br>
+      <input type="text" id="rName" style="width:100%;padding:8px;margin:6px 0;"><br>
+      <label>Vaccine Name:</label><br>
+      <input type="text" id="rVaccine" style="width:100%;padding:8px;margin:6px 0;"><br>
+      <label>Next Due Date:</label><br>
+      <input type="date" id="rDate" style="width:100%;padding:8px;margin:6px 0;"><br>
+      <button type="button" onclick="saveReminder()" style="background:#0a6b3e;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">💾 Save Reminder</button>
+    </form>
+    <ul id="reminderList"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Dose Calculator / खुराक कैलकुलेटर</h3>
+    <p>Weight के अनुसार दवा की खुराक (ml/mg) निकालने के लिए:</p>
+    <form id="doseForm">
+      <label>Animal Weight (kg):</label><br>
+      <input type="number" id="dWeight" style="width:100%;padding:8px;margin:6px 0;"><br>
+      <label>Dose Rate (mg/kg या ml/kg):</label><br>
+      <input type="number" id="dRate" style="width:100%;padding:8px;margin:6px 0;"><br>
+      <button type="button" onclick="calcDose()" style="background:#0a6b3e;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">🧮 Calculate Dose</button>
+    </form>
+    <h4 id="doseResult" style="color:#0a6b3e;"></h4>
+  </div>
+</section>
+
+<script>
+let reminders=[];
+function saveReminder(){
+  const n=document.getElementById("rName").value;
+  const v=document.getElementById("rVaccine").value;
+  const d=document.getElementById("rDate").value;
+  if(!n||!v||!d){alert("Please fill all fields!");return;}
+  const rec=`${n} – ${v} due on ${d}`;
+  reminders.push(rec);
+  document.getElementById("reminderList").innerHTML=
+    reminders.map(r=>`<li>📅 ${r}</li>`).join("");
+  document.getElementById("reminderForm").reset();
+}
+
+function calcDose(){
+  const w=parseFloat(document.getElementById("dWeight").value);
+  const r=parseFloat(document.getElementById("dRate").value);
+  if(isNaN(w)||isNaN(r)){alert("Enter valid numbers!");return;}
+  const dose=w*r;
+  document.getElementById("doseResult").innerHTML=`Required Dose: <b>${dose.toFixed(2)}</b> mg / ml`;
+}
+</script><!-- 🧠 NORMAL PARAMETERS & EMERGENCY SECTION -->
+<section id="normal" style="display:none;">
+  <div class="card">
+    <h3>Normal Parameters (TPR) / सामान्य मान</h3>
+    <table border="1" width="100%" style="border-collapse:collapse;text-align:left;">
+      <tr><th>Animal</th><th>Temp (°F)</th><th>Pulse/min</th><th>Resp/min</th></tr>
+      <tr><td>Horse</td><td>99–101</td><td>28–40</td><td>10–14</td></tr>
+      <tr><td>Mule</td><td>99–101</td><td>32–44</td><td>12–16</td></tr>
+      <tr><td>Dog</td><td>100–102</td><td>70–120</td><td>18–30</td></tr>
+      <tr><td>Camel</td><td>98–100</td><td>35–50</td><td>8–14</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Common Veterinary Abbreviations / संक्षेप रूप</h3>
+    <ul>
+      <li>IM – Intramuscular</li>
+      <li>IV – Intravenous</li>
+      <li>SC – Subcutaneous</li>
+      <li>PO – Oral</li>
+      <li>BID – Twice daily</li>
+      <li>TID – Thrice daily</li>
+      <li>SID – Once daily</li>
+      <li>TPR – Temperature, Pulse, Respiration</li>
+      <li>Rx – Prescription</li>
+      <li>Dx – Diagnosis</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Emergency Contact / आपातकालीन संपर्क</h3>
+    <p>📞 Army Veterinary Helpline: <b>1800-ARMY-VET</b></p>
+    <p>📍 Nearest Veterinary Hospital: Tap “Locate” in your phone GPS</p>
+    <button onclick="alert('Opening GPS Location...')" style="background:#d62828;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">📍 Locate Now</button>
+  </div>
+
+  <div class="card">
+    <h3>About VetCare</h3>
+    <p><b>App Name:</b> VetCare – Army Animal Health</p>
+    <p><b>Developed By:</b> Amol Patil 🇮🇳</p>
+    <p><b>Languages:</b> English + Hindi (Dual Interface)</p>
+    <p><b>Purpose:</b> To assist Army Veterinary staff in disease management, vaccination tracking, dose calculation & animal care.</p>
+  </div>
+</section>
+
+<!-- 🌐 JAVASCRIPT MENU CONTROL -->
+<script>
+function showSection(id){
+  const secs=document.querySelectorAll("section");
+  secs.forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+</script>
+
+<footer style="background:#0a6b3e;color:#fff;text-align:center;padding:10px;font-size:14px;margin-top:20px;">
+  Created with ❤️ by <b>Amol Patil</b> | VetCare Army Edition © 2025
+</footer>
